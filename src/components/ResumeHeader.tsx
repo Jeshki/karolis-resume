@@ -42,15 +42,15 @@ export function ResumeHeader() {
     <section className="pt-28 pb-16 px-4">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row items-center gap-8 md:gap-14 mb-16">
-          <div className="shrink-0 rounded-full border border-black/20 p-[3px]">
-            <div className="relative h-56 w-44 overflow-hidden rounded-full md:h-72 md:w-56">
+          <div className="size-56 shrink-0 rounded-full border border-black/20 p-[3px] md:size-72">
+            <div className="relative size-full overflow-hidden rounded-full">
               <Image
                 src="/karolis-studio.jpg"
                 alt={t('Karolis Čibiras — profilio nuotrauka', 'Karolis Čibiras — profile picture')}
-                width={1024}
-                height={1024}
-                className="h-full w-full object-cover object-[70%_18%]"
+                fill
+                className="object-cover"
                 priority
+                sizes="(max-width: 768px) 224px, 288px"
               />
             </div>
           </div>
