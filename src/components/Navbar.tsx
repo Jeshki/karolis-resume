@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useHydratedReducedMotion } from 'src/hooks/useHydratedReducedMotion';
 import Link from 'next/link';
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
@@ -18,7 +19,7 @@ const links = [
 export function Navbar() {
   const { language, toggleLanguage, t } = useLanguage();
   const pathname = usePathname();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
   const flagLT = 'https://flagcdn.com/lt.svg';
   const flagGB = 'https://flagcdn.com/gb.svg';

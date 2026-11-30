@@ -2,7 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useHydratedReducedMotion } from 'src/hooks/useHydratedReducedMotion';
 import {
   ArrowRight,
   MessageCircle,
@@ -23,7 +24,7 @@ const iconProps = { size: 24, strokeWidth: 1.5 } as const;
 
 export function HomeSections() {
   const { t } = useLanguage();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
 
   const services = [
     {

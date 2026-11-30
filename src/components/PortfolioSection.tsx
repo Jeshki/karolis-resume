@@ -16,7 +16,8 @@ import {
   IconTag,
   IconX,
 } from '@tabler/icons-react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useHydratedReducedMotion } from 'src/hooks/useHydratedReducedMotion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage } from 'src/contexts/LanguageContext';
@@ -47,7 +48,7 @@ type Tab = 'web' | 'design' | 'video';
 
 export function PortfolioSection() {
   const { t } = useLanguage();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
   const bannerSliderRef = useRef<HTMLDivElement | null>(null);
   const [tab, setTab] = useState<Tab>('web');
   const [todoPreviewOpen, setTodoPreviewOpen] = useState(false);

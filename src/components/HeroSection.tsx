@@ -2,7 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useHydratedReducedMotion } from 'src/hooks/useHydratedReducedMotion';
 import { ArrowRight, Download } from 'lucide-react';
 import { useLanguage } from 'src/contexts/LanguageContext';
 import { HomeSections } from 'src/components/HomeSections';
@@ -12,7 +13,7 @@ import { SITE } from 'src/lib/site';
 
 export function HeroSection() {
   const { t } = useLanguage();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
 
   const strengths = STRENGTHS.map((item) => t(item.lt, item.en));
 

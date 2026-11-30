@@ -1,6 +1,7 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useHydratedReducedMotion } from 'src/hooks/useHydratedReducedMotion';
 import { usePathname } from 'next/navigation';
 import { Footer } from 'src/components/Footer';
 import { FloatingContact } from 'src/components/FloatingContact';
@@ -21,7 +22,7 @@ function HtmlLang() {
 
 function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
   const { t } = useLanguage();
 
   return (

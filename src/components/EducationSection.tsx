@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { ArrowRight, Code, GraduationCap, Laptop } from '@phosphor-icons/react/dist/ssr';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useHydratedReducedMotion } from 'src/hooks/useHydratedReducedMotion';
 import { useLanguage } from 'src/contexts/LanguageContext';
 import { Reveal } from 'src/components/Reveal';
 
 export function EducationSection() {
   const { t } = useLanguage();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
   const hoverLift = reduceMotion ? undefined : { y: -3 };
 
   const education = [

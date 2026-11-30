@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useHydratedReducedMotion } from 'src/hooks/useHydratedReducedMotion';
 import { IconMessage, IconBrandWhatsapp, IconPhone, IconMail, IconX } from '@tabler/icons-react';
 import { useLanguage } from 'src/contexts/LanguageContext';
 import { SITE } from 'src/lib/site';
@@ -9,7 +10,7 @@ import { SITE } from 'src/lib/site';
 export function FloatingContact() {
   const [isOpen, setIsOpen] = useState(false);
   const { t } = useLanguage();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
 
   const links = [
     { href: SITE.whatsapp, icon: <IconBrandWhatsapp size={24} />, label: 'WhatsApp' },

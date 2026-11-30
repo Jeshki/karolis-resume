@@ -1,9 +1,10 @@
 'use client';
 
-import { motion, useReducedMotion, useScroll } from 'framer-motion';
+import { motion, useScroll } from 'framer-motion';
+import { useHydratedReducedMotion } from 'src/hooks/useHydratedReducedMotion';
 
 export function ScrollProgressBar() {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
   const { scrollYProgress } = useScroll({
     offset: ['start start', 'end end'],
   });
